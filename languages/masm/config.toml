@@ -1,0 +1,6 @@
+name = "Miden Assembly"
+grammar = "masm"
+path_suffixes = ["masm"]
+line_comments = ["# ", "#! "]
+tab_size = 4
+hard_tabs = false

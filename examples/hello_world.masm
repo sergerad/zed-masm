@@ -1,0 +1,56 @@
+#! Miden Assembly — Hello World example
+#! Demonstrates imports, constants, procedures, entrypoint, and common ops
+
+use.core::io->io
+use.core::math
+
+const.MESSAGE="Hello, Miden!"
+const.TWO=2
+const.THREE=0x03
+const.SUM=(TWO + THREE)
+
+begin
+  # Call the exported procedure
+  exec.hello
+end
+
+#! Procedure docs: prints a message (illustrative)
+@doc("demo")
+export.hello.0
+  # Show pushing immediates, local addressing, and debug
+  push.1.0x02
+  push.[1,2,3,4]
+  locaddr.0
+  debug.stack.0
+
+  # Conditional flow
+  if.true
+    emit.1
+  else
+    trace.0
+  end
+
+  # Loop constructs
+  repeat.3
+    nop
+  end
+
+  while.true
+    assert.err="done"
+    # (In real code we'd modify state or exit the loop)
+  end
+
+  # Invoke another local procedure
+  exec.hello_impl
+end
+
+@attr(key = "value")
+proc.hello_impl.2
+  # Use a constant immediate; demonstrate arithmetic with optional immediates
+  push.SUM
+  add.5
+  mem_store.0
+
+  # Illustrative external call; useful to verify path highlighting
+  exec.core::print
+end
